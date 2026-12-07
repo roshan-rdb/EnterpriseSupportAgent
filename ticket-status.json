@@ -1,0 +1,15 @@
+{
+  "stream": true,
+  "input": [
+    {
+      "type": "message",
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "What is the status of ticket NS-1042?"
+        }
+      ]
+    }
+  ]
+}

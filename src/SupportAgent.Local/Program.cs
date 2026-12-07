@@ -6,8 +6,8 @@ using SupportAgent.Core;
 
 //Console.WriteLine(SupportCatalog.GetTicketStatus("NS-1042"));
 
-string? endpoint = Environment.GetEnvironmentVariable("FoundryProjectEndpoint");
-string? deployment = Environment.GetEnvironmentVariable("AzureAiModelDeploymentName");
+string? endpoint = Environment.GetEnvironmentVariable("FOUNDRY_PROJECT_ENDPOINT");
+string? deployment = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME");
 
 if(string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(deployment))
 {
