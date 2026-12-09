@@ -364,3 +364,4 @@ FodyWeavers.xsd
 /src/SupportAgent.AspNetHost/appsettings.Development.json
 /src/SupportAgent.AspNetHost/appsettings.json
 /src/SupportAgent.AspNetHost/Properties/launchSettings.json
+/container.local.env

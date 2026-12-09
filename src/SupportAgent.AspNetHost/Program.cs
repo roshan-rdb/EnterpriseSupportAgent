@@ -1,3 +1,4 @@
+using Azure.Core;
 using Azure.AI.Projects;
 using Azure.Identity;
 using Microsoft.Agents.AI.Hosting;
@@ -20,19 +21,24 @@ if(!Uri.TryCreate(projectEndpoint, UriKind.Absolute, out Uri? endPointUri) || en
     throw new InvalidOperationException("FOUNDRY_PROJECT_ENDPOINT is not a valid URI.");
 }   
 
+TokenCredential modelCredential = builder.Environment.IsDevelopment()
+    ? new AzureCliCredential()
+    : new ManagedIdentityCredential();
+
+
 var hostedAgent = builder.AddAIAgent("EnterpriseSupportAgent", (_, _) =>
-new AIProjectClient(
-    endPointUri,
-    new AzureCliCredential())
-    .AsAIAgent(
-            model: modelDeployment,
-            name: "EnterpriseSupportAgent",
-            instructions: SupportInstructions.System,
-            tools: [
-                AIFunctionFactory.Create(
-                   SupportCatalog.GetTicketStatus
-                )
-            ]));
+    new AIProjectClient(
+        endPointUri,
+        modelCredential)
+        .AsAIAgent(
+                model: modelDeployment,
+                name: "EnterpriseSupportAgent",
+                instructions: SupportInstructions.System,
+                tools: [
+                    AIFunctionFactory.Create(
+                       SupportCatalog.GetTicketStatus
+                    )
+                ]));
 builder.AddOpenAIResponses();
 
 string tenantId = builder.Configuration["Auth:TenantId"]

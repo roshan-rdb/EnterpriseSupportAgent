@@ -1,6 +1,13 @@
 <Solution>
+  <Folder Name="/deploy/">
+    <File Path="container.local.env" />
+  </Folder>
   <Folder Name="/requests/">
     <File Path="ticket-status.json" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".dockerignore" />
+    <File Path="Dockerfile" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/SupportAgent.AspNetHost/SupportAgent.AspNetHost.csproj" />
