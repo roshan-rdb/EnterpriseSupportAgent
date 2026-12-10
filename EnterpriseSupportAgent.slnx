@@ -12,6 +12,7 @@
   <Folder Name="/src/">
     <Project Path="src/SupportAgent.AspNetHost/SupportAgent.AspNetHost.csproj" />
     <Project Path="src/SupportAgent.Core/SupportAgent.Core.csproj" />
+    <Project Path="src/SupportAgent.FoundryHost/SupportAgent.FoundryHost.csproj" />
     <Project Path="src/SupportAgent.Local/SupportAgent.Local.csproj" />
   </Folder>
 </Solution>
