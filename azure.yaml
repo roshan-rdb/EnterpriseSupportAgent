@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+infra:
+    provider: microsoft.foundry
+name: enterprise-support-agent
+services:
+    enterprise-support-agent:
+        codeConfiguration:
+            dependencyResolution: bundled
+            entryPoint: SupportAgent.FoundryHost.dll
+            runtime: dotnet_10
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        env:
+            ASPNETCORE_URLS: http://+:8088
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+        host: azure.ai.agent
+        kind: hosted
+        language: csharp
+        name: enterprise-support-agent
+        project: src/SupportAgent.FoundryHost
+        protocols:
+            - protocol: responses
+              version: 2.0.0
+        uses:
+            - roshanbobade-0629
+    roshanbobade-0629:
+        endpoint: ${FOUNDRY_PROJECT_ENDPOINT}
+        host: azure.ai.project

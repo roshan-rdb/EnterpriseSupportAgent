@@ -365,3 +365,6 @@ FodyWeavers.xsd
 /src/SupportAgent.AspNetHost/appsettings.json
 /src/SupportAgent.AspNetHost/Properties/launchSettings.json
 /container.local.env
+.azure
+/deploy/foundry-publish
+/container.foundry.env

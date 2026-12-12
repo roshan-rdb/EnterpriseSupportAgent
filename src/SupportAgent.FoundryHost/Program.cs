@@ -5,6 +5,7 @@ using Microsoft.Agents.AI.Foundry.Hosting;
 using Microsoft.Extensions.AI;
 using SupportAgent.Core;
 
+
 string endpoint = Environment.GetEnvironmentVariable("FOUNDRY_PROJECT_ENDPOINT")  
     ?? throw new InvalidOperationException("FOUNDRY_PROJECT_ENDPOINT is required."); 
 string deployment = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME") 
@@ -30,7 +31,7 @@ AIAgent agent = new AIProjectClient(
     );
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
-builder.Services.AddFoundryResponses(agent);
+builder.AddFoundryResponses(agent);
 
 WebApplication app = builder.Build();
 app.MapFoundryResponses();
